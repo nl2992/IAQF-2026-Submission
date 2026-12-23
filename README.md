@@ -69,11 +69,11 @@ BTC/USDC traded far from BTC/USD during the crisis while the pre-crisis median s
 
 *Figure 1. Price and LOP overview.*
 
-USDC fell to roughly 0.88 dollars at the trough, and its median crisis discount was about 300 bps on both Binance.US and Kraken. USDT traded at a premium over the same days rather than at a discount.
+USDC fell to roughly 0.90 dollars in hourly data, with a single one-minute print as low as 0.62, and its median crisis discount was about 300 bps on both Binance.US and Kraken. USDT traded at a premium over the same days rather than at a discount.
 
 <img src="figures/master/master_fig3_stablecoin_depeg.png" alt="Stablecoin FX deviations, volume shares and LOP decomposition" width="100%">
 
-*Figure 5. Stablecoin FX deviations, volume shares, and LOP decomposition (Binance.US; Mar 1 to 21, 2023). Panels: (A) USDC/USD in crisis window; (B) log FX deviations from parity for USDC and USDT; (C) BTC volume share by quote currency; (D) LOP decomposition for the USDC wedge into FX component versus residual.*
+*Figure 5. Stablecoin FX deviations, volume shares, and LOP decomposition (Binance.US; Mar 1 to 21, 2023). Panels: (A) USDC/USD in crisis window; (B) log FX deviations from parity for USDC and USDT; (C) BTC volume share by quote currency; (D) LOP decomposition for the USDC wedge into the FX leg and the residual basis.*
 
 ### 4.2 Most of the gap is the stablecoin, but a residual remains
 
@@ -101,7 +101,7 @@ Price impact in BTC/USDC rose by about 64 times and Amihud illiquidity by about 
 
 <img src="figures/lop/fig_x_spread_depth_vol.png" alt="Spread, depth and volatility by regime" width="100%">
 
-*Figure S2. Spread, depth and realized volatility by quote currency and regime (paper Table X).*
+*Figure S2. Spread, depth and realized volatility by quote currency and regime (paper Table X). BTC/USDC is omitted from panel A because the spread proxy is not available for that pair.*
 
 Regressing the wedge on liquidity and volatility keeps the regime indicators economically large, which supports reading the stress regime itself as a driver.
 
@@ -202,7 +202,7 @@ python analysis/compute_sensitivity_table.py # GENIUS Act sensitivity
 | `05_cross_exchange_kraken` | Figure 6 | `data/cross_exchange/kraken_*` |
 | `06_cross_exchange_bybit` | Figure S5 | `data/cross_exchange/bybit_*` |
 
-Run notebooks from inside `notebooks/`. The tick-level files (`l2_*.parquet`) are too large to host, so notebooks 01, 02 and 04 need the full `generate_data.py` run. Figures 8 and 9 and Figure S2 come from the `analysis/` scripts.
+Run notebooks from inside `notebooks/`, then run `python analysis/plot_figures.py` last. It redraws Figures 1 to 6, 8, 9 and S2 in a consistent style from the panels in `data/` and overwrites the notebooks' versions. The tick-level files (`l2_*.parquet`) are too large to host, so notebooks 01, 02 and 04 need the full `generate_data.py` run. Figures 7, S1, S3, S4 and S5 come from the notebooks.
 
 ## 9. Data sources
 
