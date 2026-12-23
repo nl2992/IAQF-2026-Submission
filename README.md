@@ -59,49 +59,55 @@ $$
 
 ## 4. Results
 
+Figures 1 to 9 carry the paper's numbering and captions. Figures labelled S1 to S5 are supporting outputs from the notebooks that the paper reports as tables or in prose.
+
 ### 4.1 The wedge opened and USDC carried it
 
 BTC/USDC traded far from BTC/USD during the crisis while the pre-crisis median sat near zero. The raw gap peaked above 1,300 bps.
 
-<img src="figures/master/master_fig1_price_lop_overview.png" alt="BTC prices and LOP deviations across USD, USDT and USDC quotes" width="100%">
+<img src="figures/master/master_fig1_price_lop_overview.png" alt="Price and LOP overview" width="100%">
 
-*Figure 1. BTC prices, stablecoin FX rates and LOP deviations through the March 2023 de-peg.*
+*Figure 1. Price and LOP overview.*
 
-USDC fell to roughly 0.88 dollars at the trough, and its median crisis discount was about 300 bps on both Binance.US and Kraken. USDT stayed close to par.
+USDC fell to roughly 0.88 dollars at the trough, and its median crisis discount was about 300 bps on both Binance.US and Kraken. USDT traded at a premium over the same days rather than at a discount.
 
-<img src="figures/master/master_fig3_stablecoin_depeg.png" alt="USDC/USD and stablecoin FX deviations" width="100%">
+<img src="figures/master/master_fig3_stablecoin_depeg.png" alt="Stablecoin FX deviations, volume shares and LOP decomposition" width="100%">
 
-*Figure 2. Stablecoin deviations from par. The decomposition panels split the BTC wedge into a stablecoin FX leg and a residual.*
+*Figure 5. Stablecoin FX deviations, volume shares, and LOP decomposition (Binance.US; Mar 1 to 21, 2023). Panels: (A) USDC/USD in crisis window; (B) log FX deviations from parity for USDC and USDT; (C) BTC volume share by quote currency; (D) LOP decomposition for the USDC wedge into FX component versus residual.*
 
 ### 4.2 Most of the gap is the stablecoin, but a residual remains
 
-The stablecoin FX leg and the raw gap are almost perfectly negatively correlated (about -0.997), and their interaction contributes about half of the wedge variance. After adjusting for the FX leg, a residual wedge persists. We attribute it to venue and quote-book segmentation.
+The two legs of the basis are almost perfectly negatively correlated (about -0.997 in the crisis), and their interaction accounts for about 49.9% of total basis variance. After removing the FX leg, a residual wedge persists. We attribute it to venue and quote-book segmentation.
 
-<img src="figures/br/br_fig2_variance_shares.png" alt="Variance shares of the basis by regime" width="100%">
+<img src="figures/br/br_fig1_basis_timeseries.png" alt="Basis risk decomposition, BTC/USDT vs BTC/USD" width="100%">
 
-*Figure 3. Variance attribution of the basis by regime.*
+*Figure 3. Basis risk decomposition, BTC/USDT vs BTC/USD (Binance.US, 1-min). Panel A is the cross-venue leg x, panel B the stablecoin FX leg y, panel C the residual basis b = x - y.*
+
+<img src="figures/br/br_fig2_variance_shares.png" alt="Variance attribution of basis by regime" width="100%">
+
+*Figure 2. Variance attribution of basis by regime.*
 
 <img src="figures/master/master_fig9_crisis_deep_dive.png" alt="Crisis window deep dive" width="100%">
 
-*Figure 4. March 10 to 13 in detail. The wedge, implied liquidity stress and order-flow imbalance move together.*
+*Figure S1. March 10 to 13 in detail. The wedge, implied liquidity stress and order-flow imbalance move together.*
 
 ### 4.3 Liquidity deteriorated where the wedge was largest
 
 Price impact in BTC/USDC rose by about 64 times and Amihud illiquidity by about 4.4 times. The spread proxy roughly doubled, from 3.67 to 7.51 bps in BTC/USDT and from 4.62 to 9.31 bps in BTC/USD.
 
-<img src="figures/master/master_fig6_kyle_lambda.png" alt="Kyle's lambda by quote currency and regime" width="100%">
+<img src="figures/master/master_fig6_kyle_lambda.png" alt="Kyle's lambda by pair and regime" width="100%">
 
-*Figure 5. Kyle's lambda by pair and regime.*
+*Figure 7. Kyle's lambda (price impact) by pair and regime.*
 
 <img src="figures/lop/fig_x_spread_depth_vol.png" alt="Spread, depth and volatility by regime" width="100%">
 
-*Figure 6. Spread, depth and realized volatility by quote currency and regime.*
+*Figure S2. Spread, depth and realized volatility by quote currency and regime (paper Table X).*
 
-Regression of the wedge on liquidity and volatility keeps the regime indicators economically large, which supports reading the stress regime itself as a driver.
+Regressing the wedge on liquidity and volatility keeps the regime indicators economically large, which supports reading the stress regime itself as a driver.
 
 <img src="figures/master/master_fig11_regression_coefs.png" alt="Regression coefficients for LOP drivers" width="100%">
 
-*Figure 7. Regression coefficients for the drivers of the wedge.*
+*Figure S3. Regression coefficients for the drivers of the wedge.*
 
 ### 4.4 Deviations became slow, and slow is expensive
 
@@ -109,7 +115,7 @@ The AR(1) persistence parameter moves toward one in the crisis. The implied half
 
 <img src="figures/ou/ou_fig2_impulse_response.png" alt="OU impulse response by regime" width="100%">
 
-*Figure 8. Response to a one-sigma shock by regime.*
+*Figure 4. OU impulse response to a 1-sigma shock by regime.*
 
 ### 4.5 Arbitrage was least available when the wedge was largest
 
@@ -117,27 +123,27 @@ In the crisis, 52.8% of minutes cleared a 10 bps cost hurdle and 49.7% cleared 2
 
 <img src="figures/arb/arb_fig3_cost_hurdle.png" alt="Cost hurdle exceedance" width="100%">
 
-*Figure 9. Share of minutes in which the wedge exceeds each round-trip cost hurdle.*
+*Figure S4. Share of minutes in which the wedge exceeds each round-trip cost hurdle (paper Table V).*
 
 ### 4.6 The stress was not one exchange
 
 Kraken shows the same USDC discount as Binance.US, and cross-venue USDC deviations correlate at about 0.91 in the crisis. Bybit data show the offshore market reflecting the same shock.
 
-<img src="figures/kraken/kraken_fig2_stablecoin_fx.png" alt="Stablecoin FX deviations on Kraken" width="100%">
+<img src="figures/kraken/kraken_fig2_stablecoin_fx.png" alt="Stablecoin FX deviations across venues" width="100%">
 
-*Figure 10. Stablecoin deviations on Kraken.*
+*Figure 6. Stablecoin FX deviations across venues, Binance.US vs Kraken, March 2023.*
 
 <img src="figures/bybit/bybit_fig3_lead_lag.png" alt="Bybit lead-lag" width="100%">
 
-*Figure 11. Lead-lag evidence from Bybit.*
+*Figure S5. Lead-lag evidence from Bybit.*
 
 ### 4.7 Policy reading
 
-If redemption credibility shortens half-lives, as stronger reserve and disclosure rules would aim to do, expected holding time and tail exceedance fall with it. We vary the half-life in a GENIUS Act sensitivity exercise.
+If redemption credibility shortens half-lives, as stronger reserve and disclosure rules aim to do, expected holding time and tail exceedance fall with it. We vary the half-life in a GENIUS Act sensitivity exercise.
 
 <img src="figures/lop/fig_r1_genius_sensitivity.png" alt="GENIUS Act sensitivity" width="100%">
 
-*Figure 12. Expected holding time and hurdle exceedance under alternative half-lives.*
+*Figures 8 and 9. Sensitivity of arbitrage metrics to a hypothetical half-life reduction (expected holding time; hit rate for |deviation| > 20 bps; MAE P99), and the sensitivity table of assumptions into OU speed and other arbitrage metrics.*
 
 ## 5. Addendum: stablecoin cross-currency basis
 
@@ -189,14 +195,14 @@ python analysis/compute_sensitivity_table.py # GENIUS Act sensitivity
 
 | Notebook | Produces | Needs |
 |---|---|---|
-| `01_master_analysis` | Figures 1, 2, 4, 5, 7 | price panels and tick-level liquidity data |
-| `02_basis_risk` | Figure 3 and tail exceedance | price panels and tick-level liquidity data |
-| `03_ou_mean_reversion` | Figure 8 and half-lives | downloads Binance.US data itself |
-| `04_arbitrage_simulation` | Figure 9 and arbitrage PnL | price panels and tick-level liquidity data |
-| `05_cross_exchange_kraken` | Figure 10 | `data/cross_exchange/kraken_*` |
-| `06_cross_exchange_bybit` | Figure 11 | `data/cross_exchange/bybit_*` |
+| `01_master_analysis` | Figures 1, 5, 7, S1, S3 | price panels and tick-level liquidity data |
+| `02_basis_risk` | Figures 2 and 3 | price panels and tick-level liquidity data |
+| `03_ou_mean_reversion` | Figure 4 and half-lives | downloads Binance.US data itself |
+| `04_arbitrage_simulation` | Figure S4 and arbitrage PnL | price panels and tick-level liquidity data |
+| `05_cross_exchange_kraken` | Figure 6 | `data/cross_exchange/kraken_*` |
+| `06_cross_exchange_bybit` | Figure S5 | `data/cross_exchange/bybit_*` |
 
-Run notebooks from inside `notebooks/`. The tick-level files (`l2_*.parquet`) are too large to host, so notebooks 01, 02 and 04 need the full `generate_data.py` run. Figure 6 and Figure 12 come from the `analysis/` scripts.
+Run notebooks from inside `notebooks/`. The tick-level files (`l2_*.parquet`) are too large to host, so notebooks 01, 02 and 04 need the full `generate_data.py` run. Figures 8 and 9 and Figure S2 come from the `analysis/` scripts.
 
 ## 9. Data sources
 
